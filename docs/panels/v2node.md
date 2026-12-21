@@ -2,7 +2,7 @@
 
 从支持 V2Node 接口的面板同步节点和用户。在 `oxrift.yaml` 的 `remote_configs` 下为每个面板连接取一个名称，再填写 `interface: v2node`。
 
-首次部署可以通过 [Linux 一键安装](https://github.com/hajidishu/oxrift/blob/main/README.md#linux-一键安装)指定 `--interface v2node`，并传入面板地址、节点 ID 和通讯密钥。脚本会生成第一份面板配置。
+首次部署可以通过 [Linux 一键安装](https://github.com/ipevel/oxrift/blob/main/README.md#linux-一键安装)指定 `--interface v2node`，并传入面板地址、节点 ID 和通讯密钥。脚本会生成第一份面板配置。
 
 ```yaml
 schema_version: 2
@@ -95,7 +95,7 @@ WebSocket、HTTPUpgrade、HTTP/2、gRPC 和 XHTTP 支持从请求头获取地址
 
 ## 节点协议
 
-[Hysteria2](../inbounds/hysteria2.md) 从面板读取 TLS、Salamander 和上下行带宽。面板的 `up_mbps` 是服务端发送带宽，`down_mbps` 是服务端接收带宽。两项均为 `0` 时，shuv2b 会通知服务端忽略客户端带宽申报，使用 BBR。
+[Hysteria2](../inbounds/hysteria2.md) 从面板读取 TLS、Salamander 和上下行带宽。面板的 `up_mbps` 是服务端发送带宽，`down_mbps` 是服务端接收带宽。两项均为 `0` 时，Oxrift 会通知服务端忽略客户端带宽申报，使用 BBR。
 
 [TUIC](../inbounds/tuic.md) 从面板读取 TLS、拥塞控制和早期数据选项。面板节点的拥塞控制默认是 `cubic`。支持下发 Brutal 的面板可单独设定服务端的目标发送速率，对应客户端下载带宽，客户端仍使用订阅中的拥塞控制。改动对新建 QUIC 连接生效。Hysteria2 的密码和 TUIC 的 UUID、密码由面板用户凭据决定。两个协议都需要放行节点的 UDP 端口。
 
@@ -103,7 +103,7 @@ WebSocket、HTTPUpgrade、HTTP/2、gRPC 和 XHTTP 支持从请求头获取地址
 
 [NaïveProxy](../inbounds/naive.md) 使用 TLS，以面板数字用户 ID 为用户名、用户 UUID 为密码。证书可选 HTTP 申请、DNS 申请或[本机证书](#本机证书)。
 
-| 面板监听网络 | Oxrift 监听 | shuv2b 的 sing-box 订阅 |
+| 面板监听网络 | Oxrift 监听 | 面板的 sing-box 订阅 |
 | --- | --- | --- |
 | TCP | HTTP/2 | HTTP/2 |
 | UDP | HTTP/3（QUIC） | HTTP/3 |

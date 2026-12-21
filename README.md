@@ -17,13 +17,13 @@ Oxrift 是一个用 Rust 编写特化多用户性能和单节点多实例功能�
 **安装或更新 Oxrift**
 
 ```bash
-curl -fsSLo oxrift-install.sh https://raw.githubusercontent.com/hajidishu/oxrift/main/scripts/install.sh && bash oxrift-install.sh
+curl -fsSLo oxrift-install.sh https://raw.githubusercontent.com/ipevel/oxrift/main/scripts/install.sh && bash oxrift-install.sh
 ```
 
 **安装并接入 V2Node 面板**
 
 ```bash
-curl -fsSLo oxrift-install.sh https://raw.githubusercontent.com/hajidishu/oxrift/main/scripts/install.sh && bash oxrift-install.sh --interface v2node --api-host 'https://panel.example.com' --node-id '12' --api-key '你的节点通讯密钥'
+curl -fsSLo oxrift-install.sh https://raw.githubusercontent.com/ipevel/oxrift/main/scripts/install.sh && bash oxrift-install.sh --interface v2node --api-host 'https://panel.example.com' --node-id '12' --api-key '你的节点通讯密钥'
 ```
 
 `--interface` 指定面板 API 接口，目前支持 `v2node`。把示例中的地址、ID 和密钥换成面板提供的值。一个面板有多个节点时，可以写 `--node-id '12,13'`。脚本会生成 `/etc/oxrift/oxrift.yaml` 并启动开机自启的 `oxrift.service`，节点和用户由面板下发。更新时会保留原有配置。更换面板或接入多个面板的写法见 [V2Node 配置](docs/panels/v2node.md)。
@@ -32,7 +32,7 @@ curl -fsSLo oxrift-install.sh https://raw.githubusercontent.com/hajidishu/oxrift
 
 ## 手动运行
 
-从 v0.0.2 起，可以在 [GitHub Releases](https://github.com/hajidishu/oxrift/releases) 直接下载对应系统的可执行文件。Linux 下载后要赋予执行权限，例如 `chmod +x oxrift-linux-amd64`。Windows 使用 `oxrift-windows-amd64.exe`。项目和第三方许可证可在发布页单独下载。
+从 v0.0.2 起，可以在 [GitHub Releases](https://github.com/ipevel/oxrift/releases) 直接下载对应系统的可执行文件。Linux 下载后要赋予执行权限，例如 `chmod +x oxrift-linux-amd64`。Windows 使用 `oxrift-windows-amd64.exe`。项目和第三方许可证可在发布页单独下载。
 
 也可以在仓库根目录用 Rust 1.92 或更新版本编译。
 
@@ -69,7 +69,7 @@ inbounds:
 
 ## 配置文档
 
-- [在线文档](https://hajidishu.github.io/oxrift/)
+- [在线文档](https://ipevel.github.io/oxrift/)
 - [配置参考](docs/configuration.md) · [服务端与客户端示例](docs/configuration-example.md)
 - [V2Node 面板接入](docs/panels/v2node.md) · [Xboard 机器模式](docs/panels/xbnode.md) · [PPanel 接入](docs/panels/ppanel.md) · [VLESS](docs/inbounds/vless.md) · [VMess](docs/inbounds/vmess.md)
 - [待办功能](docs/TODO.md)

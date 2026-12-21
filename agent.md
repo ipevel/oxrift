@@ -4,7 +4,7 @@
 
 - Oxrift is a Rust proxy core with one configuration model. An instance can host local listeners and managed nodes together.
 - Keep native configuration in YAML 1.2. The public field names and examples live in [the configuration reference](docs/configuration.md). Update the reference in the same change as any configuration behavior.
-- Use `D:\daidajian\shuv2b` as a read-only API compatibility reference. Make Oxrift changes in this workspace.
+- Use the V2Node panel API as a read-only API compatibility reference. Make Oxrift changes in this workspace.
 
 ## Code layout
 
@@ -38,7 +38,7 @@ Use a Cargo workspace. Create directories as their responsibilities take shape.
 - Select system proxy and TUN inbounds in oxrift.yaml by local configuration instance and inbound name. Permit multiple named TUN definitions and open only the selected device. Keep local OS controls out of remote policies.
 - Put `inbounds`, `user_sets`, `outbounds`, `routing`, `dns`, and `geodata` in the local proxy file. Isolate settings, references, users, and caches across local files and remote bindings. Resolve relative paths against the file that declares them.
 - Keep the outbound source binding field spelled `sendThrough`. Accept IPs and CIDRs as individual values or list entries. Accept `origin` and `srcip` as scalar values only.
-- Use `interface: v2node` for V2Node bindings. Each binding supplies a URL, a token as a literal string or secret reference, and assigned `node_ids`. The `shuv2b` node API looks up one ID at a time. Load runtime node settings and users from the panel.
+- Use `interface: v2node` for V2Node bindings. Each binding supplies a URL, a token as a literal string or secret reference, and assigned `node_ids`. The V2Node API looks up one ID at a time. Load runtime node settings and users from the panel.
 - Select the adapter by interface in the configuration and application layers. Keep node synchronization and reporting on shared contracts so adding an interface requires its own configuration and adapter. Keep the core, runtime lifecycle, and accounting independent of V2Node HTTP details and assumptions.
 - Scope configuration snapshots, user state, online reporting, and traffic batches by interface, binding name, and node ID. Use panel-provided intervals. Validate business errors in response bodies, handle `304` separately from an empty list, and apply confirmed user revocations to existing connections as well as new ones.
 - Check listener conflicts across managed and manual nodes. Apply validated settings per node. A failed listener update keeps the previous listener active while user updates proceed independently. Preserve traffic batches until their outcome is known. Replay a batch after confirming it was not applied, or use the panel's idempotency mechanism.
